@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CloudPix</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Instagram-like font for the logo -->
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <!-- Main Login Box -->
+            <div class="main-box">
+                <h1 class="brand-logo">CloudPix</h1>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="text" id="username" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit">Log in</button>
+                </form>
+
+                <div class="separator">
+                    <div class="line"></div>
+                    <span>OR</span>
+                    <div class="line"></div>
+                </div>
+
+                <div class="facebook-login">
+                    <a href="#">Log in with Facebook</a>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+                <p id="errorMessage" class="error-message"></p>
+            </div>
+
+            <!-- "Don't have an account?" Box -->
+            <div class="signup-box">
+                <p>Don't have an account? <a href="/signup">Sign up</a></p>
+            </div>
+             
+        </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

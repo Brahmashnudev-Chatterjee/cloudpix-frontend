@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudPix</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- ================== LEFT NAVIGATION ================== -->
+        <nav class="main-nav">
+            <h1 class="nav-brand">CloudPix</h1>
+            <!-- UPDATED NAVIGATION LIST -->
+            <ul class="nav-links">
+                <li><a href="/"><strong>Home</strong></a></li>
+                <li><a href="/creator">Create</a></li>
+                <li><a href="/profile">Profile</a></li>
+            </ul>
+            <button id="logout-button">Logout</button>
+        </nav>
+
+        <!-- ================== CENTER FEED ================== -->
+        <main class="content-feed">
+            <div id="media-feed">
+                <!-- Media cards will be dynamically injected here -->
+            </div>
+        </main>
+
+        <!-- ================== RIGHT SUGGESTIONS ================== -->
+        <aside class="sidebar">
+            <div class="current-user-info">
+                <strong id="current-username"></strong>
+                <span id="current-fullname"></span>
+            </div>
+            <div class="suggestions-container">
+                <div class="suggestions-header">
+                    <span>Suggested for you</span>
+                    <a href="#">See All</a>
+                </div>
+                <ul id="suggestions-list">
+                    <!-- User suggestions will be dynamically injected here -->
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ================== COMMENT MODAL (HIDDEN BY DEFAULT) ================== -->
+    <div id="comment-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="close-btn">&times;</button>
+            <h3>Comments</h3>
+            <div id="comment-list">
+                <!-- Comments will be dynamically loaded here -->
+            </div>
+            <form id="comment-form">
+                <input type="text" id="comment-input" placeholder="Add a comment..." required>
+                <button type="submit">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

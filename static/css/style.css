@@ -1,0 +1,650 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --border-color: #dbdbdb;
+    --background-light: #fafafa;
+    --font-color: #262626;
+    --link-color: #0095f6;
+    --facebook-blue: #385185;
+    --button-disabled: #a6dffd;
+    --error-color: #ed4956;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-light);
+    color: var(--font-color);
+    font-size: 14px;
+}
+
+.container {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* --- Instagram Login Page Styles --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.main-box, .signup-box, .info {
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    width: 350px;
+    padding: 20px 40px;
+    margin-bottom: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.brand-logo {
+    font-family: 'Grand Hotel', cursive;
+    font-size: 3.5rem;
+    margin: 20px auto 30px;
+}
+
+.form-group {
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--background-light);
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--link-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:disabled { background-color: var(--button-disabled); }
+
+.separator {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: #8e8e8e;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.separator .line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+.separator span { padding: 0 18px; }
+
+.facebook-login a {
+    color: var(--facebook-blue);
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.forgot-password {
+    color: #00376b;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.signup-box p {
+    margin: 15px;
+}
+.signup-box a {
+    color: var(--link-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-message {
+    color: var(--error-color);
+    margin-top: 15px;
+}
+
+.info {
+    background: none;
+    border: none;
+}
+
+
+/* --- Styles for Main App (Feed/Creator) --- */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.main-nav .nav-brand {
+    font-family: 'Grand Hotel', cursive;
+    font-size: 2rem;
+    margin: 0;
+    padding: 0;
+}
+.main-nav a, #logout-button {
+    text-decoration: none;
+    color: var(--font-color);
+    background-color: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 20px;
+}
+
+#media-feed {
+    max-width: 614px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.media-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: white;
+}
+.card-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+.card-image, .card-video {
+  width: 100%;
+  max-height: 420px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #000;
+}
+.card-video {
+  display: block;
+}
+
+.card-content {
+    padding: 6px 16px 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+.card-content p { margin: 0; }
+.card-content .caption strong { margin-right: 5px; }
+.caption strong {
+    font-weight: 600;
+}
+
+/* Styles for Creator Upload Form */
+.upload-form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px; /* Left Nav | Center Feed | Right Sidebar */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.main-nav {
+    position: fixed; /* Fixes the nav to the side */
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+.main-nav .nav-brand {
+    font-size: 2.5rem;
+    margin: 20px 0;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; /* Pushes logout button to the bottom */
+}
+
+.nav-links li {
+    margin-bottom: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--font-color);
+    font-size: 1rem;
+}
+
+/* --- Center Feed --- */
+.content-feed {
+    grid-column: 2 / 3; /* Places feed in the second column */
+    max-width: 630px;
+    margin: 0 auto;
+}
+
+/* --- Right Sidebar --- */
+.sidebar {
+    grid-column: 3 / 4; /* Places sidebar in the third column */
+    position: fixed;
+    margin-left: 900px;
+}
+
+.current-user-info {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+#current-username { font-weight: bold; }
+#current-fullname { color: #8e8e8e; }
+
+
+.suggestions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: #8e8e8e;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+.suggestions-header a {
+    color: var(--font-color);
+    text-decoration: none;
+    font-size: 0.8em;
+}
+
+#suggestions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.suggestion-item-user {
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.suggestion-item .follow-btn {
+    background: none;
+    border: none;
+    color: var(--link-color);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+.suggestion-item .follow-btn:disabled {
+    color: #8e8e8e;
+    cursor: default;
+}
+/* Action Bar under each post */
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px 0;
+}
+.left-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.action-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.action-btn svg {
+    width: 26px;
+    height: 26px;
+    stroke: #262626;
+    fill: none;
+    stroke-width: 2.2;
+    transition: transform 0.15s ease, fill 0.2s ease;
+}
+.action-btn:hover svg {
+    opacity: 0.6;
+    transform: scale(1.1);
+    transition: all 0.1s ease-in-out;
+}
+
+.like-btn.liked {
+    color: red;
+}
+.like-count {
+    padding: 4px 16px 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Comment Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-overlay.hidden {
+    display: none;
+}
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+.close-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+#comment-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin: 10px 0;
+}
+.comment {
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+#comment-form {
+    display: flex;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+#comment-form input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+}
+#comment-form button {
+    background: none;
+    border: none;
+    color: var(--link-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+/* --- NEW ICON & INLINE COMMENT STYLES --- */
+
+/* .card-actions svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+} */
+.like-btn svg {
+  width: 28px;
+  height: 26px;
+  stroke: #262626;
+  fill: none;
+  stroke-width: 2.5;
+  transition: transform 0.15s ease, fill 0.2s ease;
+  cursor: pointer;
+}
+.like-btn:hover svg {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+.like-btn.liked svg {
+    fill: #ed4956;
+    stroke: #ed4956;
+    animation: heartPop 0.25s ease;
+}
+.like-btn:active svg {
+    transform: scale(1.2); /* Fun animation on click */
+}
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.like-btn.liked svg {
+  animation: heartPop 0.25s ease;
+}
+.card-image {
+    cursor: pointer;
+}
+.latest-comment {
+    color: #8e8e8e;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+.comment-input-area {
+    border-top: 1px solid var(--border-color);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+}
+.inline-comment-form {
+    display: flex;
+    flex-grow: 1;
+    gap: 8px;
+}
+.inline-comment-form input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+}
+.inline-comment-form button {
+    background: none;
+    border: none;
+    color: var(--link-color);
+    font-weight: bold;
+    cursor: pointer;
+}
+.view-comments {
+    color: #8e8e8e;
+    font-size: 0.9em;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+/* Styles for the list of comments inside the modal */
+#comment-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin: 10px 0;
+    padding: 0 10px;
+}
+
+.comment {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.comment p {
+    margin: 0;
+}
+
+.comment-author {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+
+
+.comment {
+    display: flex;
+    gap: 5px; /* Adds a small space between username and comment */
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.comment-author {
+    font-weight: 600;
+}
+
+#profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.profile-post-item img,
+.profile-post-item video {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #000;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-video {
+  display: block;
+  max-height: 400px;
+}
+
+
+.post-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.profile-post-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 1 / 1.2; 
+}
+
+.profile-post-item {
+  width: 100%;
+  aspect-ratio: 1 / 1.2; /* Makes all posts the same shape */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.profile-post-item:hover .post-overlay {
+  opacity: 1;
+}
+.post-actions {
+  display: flex;
+  gap: 10px;
+}
+.post-actions button {
+  padding: 8px 14px;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.post-actions button:hover {
+  background-color: #eaeaea;
+}
+.comment-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* .comment-btn svg {
+  width: 26px;
+  height: 26px;
+  stroke: #262626;
+  fill: none;
+  stroke-width: 2.2;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+} */
+.comment-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke: #262626;
+  fill: none;
+  stroke-width: 2;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.comment-btn:hover svg {
+  transform: scale(1.1);
+  opacity: 0.7;
+}
+
+/* Active click animation */
+.comment-btn:active svg {
+  transform: scale(1.2);
+  opacity: 0.8;
+}

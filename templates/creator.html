@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post - CloudPix</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Grand-Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- ================== LEFT NAVIGATION (Consistent with main page) ================== -->
+        <nav class="main-nav">
+            <h1 class="nav-brand">CloudPix</h1>
+            <!-- UPDATED NAVIGATION LIST -->
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/creator"><strong>Create</strong></a></li>
+                <li><a href="/profile">Profile</a></li>
+            </ul>
+            <button id="logout-button">Logout</button>
+        </nav>
+
+        <!-- ================== CENTER UPLOAD FORM ================== -->
+        <main class="content-feed">
+            <div class="upload-form-container">
+                <h2>Upload New Photo</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="mediaFile">Select Photo or Video:</label>
+                        <input type="file" id="mediaFile" name="mediaFile" accept="image/*,video/*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="title" name="title" placeholder="Title" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="caption" name="caption" placeholder="Write a caption..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="location" name="location" placeholder="Location">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="people" name="people" placeholder="Tag people (e.g., @user1, @user2)">
+                    </div>
+                    <button type="submit">Upload</button>
+                </form>
+                <p id="uploadStatus" class="error-message"></p>
+            </div>
+        </main>
+
+        <!-- The right sidebar can be empty on the create page -->
+        <aside class="sidebar"></aside> 
+    </div>
+
+    <script src="/static/js/creator.js"></script>
+</body>
+</html>

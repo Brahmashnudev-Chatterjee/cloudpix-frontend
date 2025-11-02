@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CloudPix</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Navigation Bar -->
+        <nav class="main-nav">
+            <h1 class="nav-brand">CloudPix</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/creator">Create</a></li>
+                <li><a href="/profile"><strong>Profile</strong></a></li>
+            </ul>
+            <button id="logout-button">Logout</button>
+        </nav>
+
+        <!-- Profile Content -->
+        <main class="content-feed">
+            <div id="profile-grid">
+                <!-- User's posts will be injected here by profile.js -->
+            </div>
+        </main>
+
+        <aside class="sidebar"></aside> 
+    </div>
+
+    <!-- EDIT POST MODAL (HIDDEN BY DEFAULT) -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-edit-modal-btn" class="close-btn">&times;</button>
+            <h3>Edit Post</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <input type="text" id="edit-title" name="title" placeholder="Title" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="edit-caption" name="caption" placeholder="Write a caption..."></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="edit-location" name="location" placeholder="Location">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="edit-people" name="people" placeholder="Tag people">
+                </div>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/profile.js"></script>
+</body>
+</html>
